@@ -21,3 +21,10 @@ def addView(request):
         n = Note(content=request.POST.get("content"), creator=request.user)
         n.save()
     return redirect("/")
+
+@login_required
+def deleteView(request):
+    if request.method == "POST":
+        m = Note.objects.get(pk=request.POST.get('id'))
+        m.delete()
+    return redirect("/")

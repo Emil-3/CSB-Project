@@ -1,6 +1,7 @@
 {% extends "notes/base.html" %}
 
 {% block content %}
+Hi {{request.user}}!
 <form action="logout/" method="POST">
     {% csrf_token %}
     <button type="submit">Log out</button>
@@ -13,7 +14,14 @@
 </form>
 <ul>
 {% for note in notes %}
-<li>{{note.content}}</li>
+<li>
+    {{note.content}}<br>
+    <form action="delete/" method="POST" onsubmit="return confirm('Confirm deletion?')">
+        {% csrf_token %}
+        <input type="hidden" name="id" value="{{ note.id }}">
+        <button type="submit">Delete</button>
+    </form>
+</li>
 {% endfor %}
 </ul>
 {% endblock %}
