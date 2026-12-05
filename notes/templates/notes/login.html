@@ -2,9 +2,10 @@
 
 {% block content %}
 <h2>Login</h2>
-<form mehtod="POST">
+<form method="POST">
     {% csrf_token %}
     {{ form.as_p }}
     <button type="submit">Login</button>
 </form>
+Need an account? <a href="/register/">Create one!</a>
 {% endblock %}
