@@ -5,4 +5,15 @@
     {% csrf_token %}
     <button type="submit">Log out</button>
 </form>
+<form action="/add/" method="POST">
+    {% csrf_token %}
+    <label for="content">Enter note:</label><br>
+    <textarea type="textfield" name="content" id="content" rows="3" cols="30" required></textarea><br>
+    <button type="submit">Create</button>
+</form>
+<ul>
+{% for note in notes %}
+<li>{{note.content}}</li>
+{% endfor %}
+</ul>
 {% endblock %}
