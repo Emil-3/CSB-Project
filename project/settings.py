@@ -130,3 +130,22 @@ MAILERS = {
 LOGIN_URL = '/login/'
 
 LOGIN_REDIRECT_URL = '/'
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {
+        "file": {
+            "level": "WARNING",
+            "class": "logging.FileHandler",
+            "filename": "./logs.log",
+        },
+    },
+    "loggers": {
+        "notes.views": {
+            "handlers": ["file"],
+            "level": "WARNING",
+            "propagate": True,
+        },
+    },
+}

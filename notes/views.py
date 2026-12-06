@@ -1,9 +1,12 @@
+import logging
 from django.shortcuts import render, redirect
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.models import User
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import authenticate, login
 from .models import Note
+
+logger = logging.getLogger(__name__)
 
 @login_required
 def homeView(request):
@@ -21,6 +24,9 @@ def loginView(request):
         user = authenticate(username=request.POST.get("username"), password=request.POST.get("password"))
         if user is not None:
             login(request, user)
+            logger.warning("Login succeeded")
+        else:
+            logger.warning("Login failed")
     if request.user.is_authenticated:
         return redirect('/')
     return render(request, "notes/login.html", {"form": AuthenticationForm})
