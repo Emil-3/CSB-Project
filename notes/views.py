@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.models import User
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth import authenticate, login
 from .models import Note
 
 @login_required
@@ -14,6 +15,15 @@ def registrationView(request):
         User.objects.create_user(request.POST.get('username'), None, request.POST.get('password'))
         return redirect('/')
     return render(request, "notes/registration.html", {"form": AuthenticationForm})
+
+def loginView(request):
+    if request.method == "POST":
+        user = authenticate(username=request.POST.get("username"), password=request.POST.get("password"))
+        if user is not None:
+            login(request, user)
+    if request.user.is_authenticated:
+        return redirect('/')
+    return render(request, "notes/login.html", {"form": AuthenticationForm})
 
 @login_required
 def addView(request):
