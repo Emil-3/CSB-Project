@@ -1,0 +1,12 @@
+{% extends "notes/base.html" %}
+{% block content %}
+<h2>Showing results for '{{search}}'</h2>
+<form action="/" method="GET">
+    <button type="submit">Show all</button>
+</form>
+<ul>
+{% for note in notes %}
+    <li>{{note.content}}</li>
+{% endfor %}
+</ul>
+{% endblock %}

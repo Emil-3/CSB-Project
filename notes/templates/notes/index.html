@@ -6,6 +6,10 @@ Hi {{request.user}}!
     {% csrf_token %}
     <button type="submit">Log out</button>
 </form>
+<form action="search" method="GET">
+    <input type="search" name="search"/>
+    <button type="submit">search</button>
+</form>
 <form action="/add/" method="POST">
     {% csrf_token %}
     <label for="content">Enter note:</label><br>

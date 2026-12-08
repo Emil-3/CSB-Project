@@ -13,6 +13,13 @@ def homeView(request):
     notes = Note.objects.filter(creator=request.user)
     return render(request, "notes/index.html", {"notes": notes})
 
+@login_required
+def searchView(request):
+    search = request.GET.get('search')
+    notes = Note.objects.filter(creator=request.user, content__contains=search)
+    return render(request, "notes/search.html", {"notes": notes, "search": search})
+
+
 def registrationView(request):
     if request.method == "POST":
         User.objects.create_user(request.POST.get('username'), None, request.POST.get('password'))
