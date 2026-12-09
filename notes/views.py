@@ -49,5 +49,8 @@ def addView(request):
 def deleteView(request):
     if request.method == "POST":
         m = Note.objects.get(pk=request.POST.get('id'))
+        # FLAW 1: the next two commented lines of code are omitted:
+        # if m.creator != request.user:
+        #    return redirect("/")
         m.delete()
     return redirect("/")
