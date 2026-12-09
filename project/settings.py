@@ -20,7 +20,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
+# FLAW 2 is hardcoding SECRET_KEY:
 SECRET_KEY = "django-insecure-rf20ked2^yle1wsd@5w1(=%7#za*1j5_veee!5b!&21ba6@hj+"
+# Fix for FLAW 2 immediately above is to 1. replace the above flawed line with the next two lines uncommented:
+# import os
+# SECRET_KEY = os.environ['SECRET_KEY']
+# 2. Instead of running the server with the command "python3 manage.py runserver"
+# use the command "SECRET_KEY='your_secret_key' python3 manage.py runserver"
+# but make sure you replace your_secret_key with your own large, random and secret key
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
