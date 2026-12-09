@@ -16,7 +16,11 @@ def homeView(request):
 @login_required
 def searchView(request):
     search = request.GET.get('search')
-    notes = Note.objects.filter(creator=request.user, content__contains=search)
+# FLAW 3 exists in the next two lines of code:
+    sql = f"SELECT id, content FROM notes_note WHERE creator_id = '{request.user.id}' AND content LIKE '%{search}%'"
+    notes = Note.objects.raw(sql)
+# Fix for FLAW 3 immediately above is to replace the two above lines of code with the next line of code uncommented:
+#    notes = Note.objects.filter(creator=request.user, content__contains=search)
     return render(request, "notes/search.html", {"notes": notes, "search": search})
 
 
