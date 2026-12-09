@@ -4,6 +4,8 @@ from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.models import User
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import authenticate, login
+# FLAW 4 also includes the next line being omitted:
+#from django.contrib.auth.password_validation import validate_password
 from .models import Note
 
 logger = logging.getLogger(__name__)
@@ -26,6 +28,11 @@ def searchView(request):
 
 def registrationView(request):
     if request.method == "POST":
+# The next four lines have been omitted in FLAW 4. Check the imports for an additional omitted line.
+#        try:
+#            validate_password(request.POST.get('password'))
+#        except Exception as e:
+#            return render(request, "notes/registration.html", {"form": AuthenticationForm, "errors": e})
         User.objects.create_user(request.POST.get('username'), None, request.POST.get('password'))
         return redirect('/')
     return render(request, "notes/registration.html", {"form": AuthenticationForm})
