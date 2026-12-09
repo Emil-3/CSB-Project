@@ -44,12 +44,24 @@ def registrationView(request):
 
 def loginView(request):
     if request.method == "POST":
-        user = authenticate(username=request.POST.get("username"), password=request.POST.get("password"))
+        password = request.POST.get("password")
+        username = request.POST.get("username")
+        user = authenticate(username=username, password=password)
         if user is not None:
             login(request, user)
-            logger.warning("Login succeeded")
+            # a part of FLAW 5 is in the next line of code:
+            logger.warning("Login succeeded with username: %s and password: %s", username, password)
+            # First partial fix for FLAW 5: replace the line of code immediately above with the next line uncommented:
+            #logger.warning("Login succeeded with username: %s", username)
         else:
-            logger.warning("Login failed")
+            # a part of FLAW 5 is in the next line of code:
+            logger.warning("Login failed with username: %s and password: %s", username, password)
+            # Second partial fix for FLAW 5: replace the line of code immediately above
+            # with the following four lines of code uncommented:
+            #found_user = User.objects.filter(username=username)
+            #if not found_user:
+            #    username = "unknown_user"
+            #logger.warning("Login failed with username: %s", username)
     if request.user.is_authenticated:
         return redirect('/')
     return render(request, "notes/login.html", {"form": AuthenticationForm})
