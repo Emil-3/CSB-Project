@@ -33,7 +33,12 @@ def registrationView(request):
 #            validate_password(request.POST.get('password'))
 #        except Exception as e:
 #            return render(request, "notes/registration.html", {"form": AuthenticationForm, "errors": e})
-        User.objects.create_user(request.POST.get('username'), None, request.POST.get('password'))
+        username = request.POST.get('username')
+        found_user = User.objects.filter(username=username)
+        if found_user:
+            message = f"Username '{username}' is already in use. Choose another username."
+            return render(request, "notes/registration.html", {"form": AuthenticationForm, "errors": [message]})
+        User.objects.create_user(username, None, request.POST.get('password'))
         return redirect('/')
     return render(request, "notes/registration.html", {"form": AuthenticationForm})
 
